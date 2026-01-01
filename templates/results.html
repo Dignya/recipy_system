@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Recipe Results</title>
+    <style>
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: #fffaf5;
+            padding: 30px;
+        }
+        .recipe {
+            background: #fff;
+            border: 2px solid #ffcc99;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        h2 {
+            color: #e67e22;
+        }
+        .submit-btn {
+            background: linear-gradient(90deg, #ffa751, #ff6a00);
+            color: white;
+            padding: 12px 20px;
+            font-size: 16px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+        .submit-btn:hover {
+            background: linear-gradient(90deg, #ff6a00, #ffa751);
+        }
+    </style>
+</head>
+<body>
+    <h2>🍽️ Top 5 Recipe Suggestions for {{ servings }} servings</h2>
+    <form method="POST" action="/evaluate">
+        {% for recipe in recipes %}
+        <div class="recipe">
+            <h3>{{ recipe['Recipe Name'] }}</h3>
+            <p><strong>Ingredients:</strong> {{ recipe['Ingredients'] }}</p>
+            <p><strong>Quantity per Serving:</strong> {{ recipe['Quantity per Serving'] }}</p>
+            <p><strong>Adjusted for {{ servings }} servings:</strong> {{ recipe['Adjusted Ingredients'] }}</p>
+            <p><strong>Instructions:</strong> {{ recipe['Instructions'] }}</p>
+            <p><strong>Time:</strong> {{ recipe['Time (mins)'] }} mins</p>
+            <p><strong>Difficulty:</strong> {{ recipe['Difficulty'] }}</p>
+
+            <!-- Feedback checkbox -->
+            <label>
+                <input type="checkbox" name="relevant" value="{{ recipe['Recipe Name'] }}">
+                ✅ Mark as Relevant
+            </label>
+        </div>
+        {% endfor %}
+        <button class="submit-btn" type="submit">Submit Feedback</button>
+    </form>
+</body>
+</html>

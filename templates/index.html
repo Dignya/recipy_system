@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Recipe Recommendation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Open+Sans&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            margin: 0;
+            font-family: 'Open Sans', sans-serif;
+            background: linear-gradient(120deg, #fff0e1, #ffe4e1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            background: #fff;
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+            width: 90%;
+            border: 2px solid #f8d7a3;
+            animation: floatIn 0.6s ease-in-out;
+        }
+        @keyframes floatIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 38px;
+            color: #e67e22;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        label {
+            font-weight: bold;
+            margin: 15px 0 5px;
+            color: #555;
+            display: block;
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ffe0b3;
+            border-radius: 10px;
+            font-size: 16px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+        input:focus {
+            border-color: #e67e22;
+            box-shadow: 0 0 6px rgba(230, 126, 34, 0.3);
+        }
+        button {
+            margin-top: 25px;
+            width: 100%;
+            padding: 14px;
+            font-size: 18px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(90deg, #ffa751, #ff6a00);
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(255, 106, 0, 0.3);
+        }
+        button:hover {
+            background: linear-gradient(90deg, #ff6a00, #ffa751);
+            box-shadow: 0 6px 15px rgba(255, 106, 0, 0.4);
+        }
+        .footer-note {
+            margin-top: 25px;
+            font-size: 14px;
+            text-align: center;
+            color: #888;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Recipe Buddy 🍽️</h1>
+        <form method="POST">
+            <label for="ingredients">🥕 Ingredients you have:</label>
+            <input type="text" id="ingredients" name="ingredients" placeholder="e.g. tomato, onion, garlic" required>
+
+            <label for="servings">🍽️ Number of servings:</label>
+            <input type="number" id="servings" name="servings" placeholder="e.g. 2" required>
+
+            <button type="submit">🍳 Suggest Me Recipes</button>
+        </form>
+        <div class="footer-note">Bringing magic to your meals ✨</div>
+    </div>
+</body>
+</html>

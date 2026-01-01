@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Evaluation Metrics</title>
+    <style>
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: #fff8f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            border: 2px solid #ffc77d;
+        }
+        h1 {
+            color: #e67e22;
+            margin-bottom: 20px;
+        }
+        .metric {
+            font-size: 18px;
+            color: #333;
+            margin: 10px 0;
+        }
+        .btn {
+            margin-top: 30px;
+            padding: 10px 20px;
+            font-size: 16px;
+            background: linear-gradient(90deg, #ffa751, #ff6a00);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn:hover {
+            background: linear-gradient(90deg, #ff6a00, #ffa751);
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>📊 Evaluation Metrics</h1>
+        <div class="metric"><strong>Precision@5:</strong> {{ precision }}</div>
+        <div class="metric"><strong>Recall@5:</strong> {{ recall }}</div>
+        <div class="metric"><strong>F1 Score@5:</strong> {{ f1 }}</div>
+        <div class="metric"><strong>Mean Reciprocal Rank (MRR):</strong> {{ mrr }}</div>
+
+        <a class="btn" href="/">🔙 Try Another</a>
+    </div>
+</body>
+</html>
